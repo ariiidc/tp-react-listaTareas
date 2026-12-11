@@ -4,6 +4,10 @@ import ListaTareas from "./ListaTareas";
 const InputTareas = () => {
   const [tarea, setTarea] = useState("");
   const [tareas, setTareas] = useState([]);
+  const borrarTareas = (nombreTarea) => {
+  const tareasFiltradas = tareas.filter((item) => item !== nombreTarea)
+  setTareas(tareasFiltradas)
+}
   const esRepetida= tareas.some(
   (guardada)=>guardada.trim().toLocaleLowerCase()===tarea.trim().toLocaleLowerCase()
   )
@@ -51,8 +55,9 @@ const InputTareas = () => {
           </button>
         </div>
       </form>
-      <ListaTareas tareas={tareas} ></ListaTareas>
+      <ListaTareas tareas={tareas} borrarTareas={borrarTareas}></ListaTareas>
     </section>
   );
 };
+
 export default InputTareas;

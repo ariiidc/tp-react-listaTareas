@@ -1,8 +1,8 @@
 import ItemTareas from "./ItemTareas";
-const ListaTareas = ({tareas}) => {
+const ListaTareas = ({tareas, borrarTareas}) => {
     return (
-        <ul className="list-group mx-5">
-           {tareas.map((tarea) => <ItemTareas key={tarea} tarea={tarea} />)}
+        <ul className="list-group mx-5" >
+           {tareas.map((tarea) => <ItemTareas borrarTareas={borrarTareas} key={tarea} tarea={tarea} />)}
         </ul>
     );
 };
