@@ -1,10 +1,19 @@
+import { useState } from "react";
 import ListaTareas from "./ListaTareas";
 
 
 const InputTareas = () => {
+  const [tarea, setTarea] = useState('')
+  const [tareas, setTareas] = useState([])
+  const handleSubmit = (e) =>{
+    e.preventDefault()
+    setTareas([...tareas,tarea])
+    setTarea('')
+
+  }
   return (
     <section>
-    <form className="mx-5 text-start">
+    <form className="mx-5 text-start" onSubmit={handleSubmit}>
       <label htmlFor="inputTareas" className="form-label">Agregar tarea</label>
       <div className="input-group mb-3">
         
@@ -15,6 +24,8 @@ const InputTareas = () => {
           aria-label="Recipient’s username"
           id="inputTareas"
           aria-describedby="button-addon2"
+          onChange={(e)=>{setTarea(e.target.value)}}
+          value={tarea}
         ></input>
         <button
           className="btn btn-success"
