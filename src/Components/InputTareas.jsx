@@ -1,10 +1,11 @@
 import ListaTareas from "./ListaTareas";
 
+
 const InputTareas = () => {
   return (
     <section>
     <form className="mx-5 text-start">
-      <label htmlFor="inputTareas " className="form-label">Agregar tarea</label>
+      <label htmlFor="inputTareas" className="form-label">Agregar tarea</label>
       <div className="input-group mb-3">
         
         <input
